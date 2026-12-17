@@ -1,10 +1,7 @@
 <?php
-// 1. Hàm tính điểm tổng kết học phần
 function tinhDiemTongKet($a11, $a12, $a2) {
     return round(($a11 * 0.3) + ($a12 * 0.3) + ($a2 * 0.4), 2);
 }
-
-// 2. Hàm phân loại kết quả của sinh viên
 function phanLoaiSinhVien($diemTongKet) {
     if ($diemTongKet >= 8) {
         return "Giỏi";
@@ -16,51 +13,15 @@ function phanLoaiSinhVien($diemTongKet) {
         return "Yếu";
     }
 }
-
-// 3. Tạo mảng gồm 5 sinh viên
 $danhSachSinhVien = [
-    [
-        "name"  => "Nguyễn Văn An",
-        "class" => "CNTT1",
-        "a11"   => 8.5,
-        "a12"   => 8.0,
-        "a2"    => 9.0
-    ],
-    [
-        "name"  => "Trần Thị Bình",
-        "class" => "CNTT2",
-        "a11"   => 7.0,
-        "a12"   => 6.5,
-        "a2"    => 7.5
-    ],
-    [
-        "name"  => "Lê Hoàng Cường",
-        "class" => "CNTT1",
-        "a11"   => 5.5,
-        "a12"   => 6.0,
-        "a2"    => 5.0
-    ],
-    [
-        "name"  => "Phạm Minh Dung",
-        "class" => "CNTT3",
-        "a11"   => 4.0,
-        "a12"   => 4.5,
-        "a2"    => 3.5
-    ],
-    [
-        "name"  => "Hoàng Thị Em",
-        "class" => "CNTT2",
-        "a11"   => 9.0,
-        "a12"   => 8.5,
-        "a2"    => 8.0
-    ]
+    ["name" => "Nguyễn Việt Anh", "class" => "CNTT1", "a11" => 8.5, "a12" => 8.0, "a2" => 9.0],
+    ["name" => "Trần Thị Bình", "class" => "CNTT2", "a11" => 7.0, "a12" => 6.5, "a2" => 7.5],
+    ["name" => "Lê Hoàng Cường", "class" => "CNTT1", "a11" => 5.5, "a12" => 6.0, "a2" => 5.0],
+    ["name" => "Phạm Minh Dung", "class" => "CNTT3", "a11" => 4.0, "a12" => 4.5, "a2" => 3.5],
+    ["name" => "Hoàng Thị Em", "class" => "CNTT2", "a11" => 9.0, "a12" => 8.5, "a2" => 8.0]
 ];
-
-// 4. Xử lý Form và Validate dữ liệu (Yêu cầu 2)
 $errors = [];
 $ketQuaForm = null;
-
-// Lưu giá trị người dùng đã nhập để giữ lại trên form nếu có lỗi
 $input = [
     "name"  => "",
     "class" => "",
@@ -68,25 +29,18 @@ $input = [
     "a12"   => "",
     "a2"    => ""
 ];
-
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $input["name"]  = trim($_POST["name"] ?? "");
     $input["class"] = trim($_POST["class"] ?? "");
     $input["a11"]   = trim($_POST["a11"] ?? "");
     $input["a12"]   = trim($_POST["a12"] ?? "");
     $input["a2"]    = trim($_POST["a2"] ?? "");
-
-    // Validate tên
     if ($input["name"] === "") {
         $errors["name"] = "Vui lòng nhập họ tên sinh viên.";
     }
-
-    // Validate lớp
     if ($input["class"] === "") {
         $errors["class"] = "Vui lòng nhập tên lớp.";
     }
-
-    // Hàm phụ kiểm tra điểm hợp lệ (phải là số từ 0 đến 10)
     $cacMon = ["a11" => "Điểm A11", "a12" => "Điểm A12", "a2" => "Điểm A2"];
     foreach ($cacMon as $key => $label) {
         if ($input[$key] === "") {
@@ -95,12 +49,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $errors[$key] = "$label phải là số trong khoảng từ 0 đến 10.";
         }
     }
-
-    // Nếu không có lỗi -> tính điểm và phân loại
     if (empty($errors)) {
         $diemTK = tinhDiemTongKet((float)$input["a11"], (float)$input["a12"], (float)$input["a2"]);
         $xepLoai = phanLoaiSinhVien($diemTK);
-
         $ketQuaForm = [
             "name"     => $input["name"],
             "class"    => $input["class"],
@@ -110,7 +61,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -135,8 +85,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </style>
 </head>
 <body>
-
-    <!-- YÊU CẦU 1: IN THÔNG TIN 5 SINH VIÊN -->
     <h2>Yêu cầu 1: Danh sách 5 sinh viên</h2>
     <table>
         <thead>
@@ -167,8 +115,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <?php endforeach; ?>
         </tbody>
     </table>
-
-    <!-- YÊU CẦU 2: FORM NHẬP THÔNG TIN SINH VIÊN -->
     <h2>Yêu cầu 2: Nhập thông tin sinh viên</h2>
     <div class="form-container">
         <form method="POST" action="">
